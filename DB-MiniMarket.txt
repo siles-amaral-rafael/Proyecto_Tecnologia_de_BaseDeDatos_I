@@ -1,0 +1,201 @@
+-- CREAR BASE DE DATOS 
+
+CREATE DATABASE minimarket; 
+
+USE minimarket; 
+
+  
+
+-- 1) TABLA CATEGORÍAS DE PRODUCTOS 
+
+CREATE TABLE categorias ( 
+
+    id_categoria INT AUTO_INCREMENT PRIMARY KEY, 
+
+    nombre VARCHAR(50) NOT NULL, 
+
+    descripcion TEXT 
+
+); 
+
+  
+
+-- 2) TABLA PRODUCTOS 
+
+CREATE TABLE productos ( 
+
+    id_producto INT AUTO_INCREMENT PRIMARY KEY, 
+
+    nombre VARCHAR(100) NOT NULL, 
+
+    descripcion TEXT, 
+
+    precio DECIMAL(10,2) NOT NULL, 
+
+    stock INT NOT NULL, 
+
+    id_categoria INT, 
+
+    FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria) 
+
+); 
+
+  
+
+-- 3) TABLA PROVEEDORES 
+
+CREATE TABLE proveedores ( 
+
+    id_proveedor INT AUTO_INCREMENT PRIMARY KEY, 
+
+    nombre VARCHAR(100) NOT NULL, 
+
+    telefono VARCHAR(20), 
+
+    direccion VARCHAR(150), 
+
+    email VARCHAR(100) 
+
+); 
+
+  
+
+-- 4) TABLA COMPRAS (lo que el minimarket compra a proveedores) 
+
+CREATE TABLE compras ( 
+
+    id_compra INT AUTO_INCREMENT PRIMARY KEY, 
+
+    fecha DATE NOT NULL, 
+
+    id_proveedor INT, 
+
+    total DECIMAL(10,2) NOT NULL, 
+
+    FOREIGN KEY (id_proveedor) REFERENCES proveedores(id_proveedor) 
+
+); 
+
+  
+
+-- 5) TABLA DETALLE COMPRAS 
+
+CREATE TABLE detalle_compras ( 
+
+    id_detalle_compra INT AUTO_INCREMENT PRIMARY KEY, 
+
+    id_compra INT, 
+
+    id_producto INT, 
+
+    cantidad INT NOT NULL, 
+
+    precio_unitario DECIMAL(10,2) NOT NULL, 
+
+    FOREIGN KEY (id_compra) REFERENCES compras(id_compra), 
+
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) 
+
+); 
+
+  
+
+-- 6) TABLA CLIENTES 
+
+CREATE TABLE clientes ( 
+
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY, 
+
+    nombre VARCHAR(100) NOT NULL, 
+
+    telefono VARCHAR(20), 
+
+    direccion VARCHAR(150), 
+
+    email VARCHAR(100) 
+
+); 
+
+  
+
+-- 7) TABLA EMPLEADOS 
+
+CREATE TABLE empleados ( 
+
+    id_empleado INT AUTO_INCREMENT PRIMARY KEY, 
+
+    nombre VARCHAR(100) NOT NULL, 
+
+    cargo VARCHAR(50), 
+
+    telefono VARCHAR(20), 
+
+    salario DECIMAL(10,2) 
+
+); 
+
+  
+
+-- 8) TABLA VENTAS 
+
+CREATE TABLE ventas ( 
+
+    id_venta INT AUTO_INCREMENT PRIMARY KEY, 
+
+    fecha DATETIME NOT NULL, 
+
+    id_cliente INT, 
+
+    id_empleado INT, 
+
+    total DECIMAL(10,2) NOT NULL, 
+
+    FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente), 
+
+    FOREIGN KEY (id_empleado) REFERENCES empleados(id_empleado) 
+
+); 
+
+  
+
+-- 9) TABLA DETALLE VENTAS 
+
+CREATE TABLE detalle_ventas ( 
+
+    id_detalle_venta INT AUTO_INCREMENT PRIMARY KEY, 
+
+    id_venta INT, 
+
+    id_producto INT, 
+
+    cantidad INT NOT NULL, 
+
+    precio_unitario DECIMAL(10,2) NOT NULL, 
+
+    FOREIGN KEY (id_venta) REFERENCES ventas(id_venta), 
+
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) 
+
+); 
+
+  
+
+-- 10) TABLA INVENTARIO (control entradas/salidas) 
+
+CREATE TABLE inventario ( 
+
+    id_movimiento INT AUTO_INCREMENT PRIMARY KEY, 
+
+    id_producto INT, 
+
+    tipo_movimiento ENUM('entrada','salida') NOT NULL, 
+
+    cantidad INT NOT NULL, 
+
+    fecha DATETIME NOT NULL, 
+
+    referencia VARCHAR(100), 
+
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) 
+
+); 
